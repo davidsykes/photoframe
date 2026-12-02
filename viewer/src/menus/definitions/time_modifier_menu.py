@@ -13,7 +13,7 @@ class TimeModifierMenu(PhotoFrameMenu):
         self._title =  MenuText('----------',
                                 mc.wide(10))
         self._time_display = MenuText('--:--',
-                                      mc.button(30, 42))
+                                      mc.button(33, 42))
         buttons = [
             self._title,
             self._time_display,
@@ -32,7 +32,7 @@ class TimeModifierMenu(PhotoFrameMenu):
                             action=self.minute_up,
                             alt_name='minute up'),
             MenuText('Hour',
-                     mc.button(20, 42)),
+                     mc.button(25, 42)),
             MenuText('Minute',
                      mc.button(40, 42)),
             MenuButtonText('-',
