@@ -14,21 +14,21 @@ class MenuNavigator:
     def push_wake_time_modifier(self):
         menu = self._menus['time_modifier']
         self._menu_handler.set_current_menu(menu)
-        menu.setup('Wake Time',
+        menu.setup('Set the Wake Time',
                    self._awake_schedule.get_wake_time,
                    self._awake_schedule.set_wake_time)
 
     def push_sleep_time_modifier(self):
         menu = self._menus['time_modifier']
         self._menu_handler.set_current_menu(menu)
-        menu.setup('Sleep Time',
+        menu.setup('Set the Sleep Time',
                    self._awake_schedule.get_sleep_time,
                    self._awake_schedule.set_sleep_time)
 
     def push_image_display_duration_second_modifier(self):
         menu = self._menus['value_modifier']
         self._menu_handler.set_current_menu(menu)
-        menu.setup('Image Display Time',
+        menu.setup('Set the Image Display Time',
                    self._image_display_duration_value.get,
                    self._image_display_duration_value.set)
 

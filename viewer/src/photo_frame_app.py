@@ -300,11 +300,10 @@ class PhotoFrameApp:
             memory_monitor
             )
         menu_handler = MenuHandler(system_operations, historic_photo_chooser)
-        time_modifier_menu = TimeModifierMenu()
         menu_navigator = MenuNavigator(menu_handler,
                                        awake_schedule,
                                        image_display_duration_seconds_value_wrapper)
-        menu_navigator.add_menu('time_modifier', time_modifier_menu)
+        menu_navigator.add_menu('time_modifier', TimeModifierMenu())
         menu_navigator.add_menu('value_modifier', IntegerValueModifierMenu())
         wifi_controller = WiFiController(subprocess_wrapper)
         hotspot_elucidator = HotSpotElucidator(wifi_controller)
