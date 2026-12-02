@@ -41,7 +41,7 @@ class SettingsMenu(PhotoFrameMenu):
             MenuButtonImage('Quit',
                             'viewer/src/data/system.png',
                             self.end_program_cleanly,
-                            position=(UIConstants.SCREEN_WIDTH - UIConstants.MENU_MARGIN -UIConstants.MENU_IMAGE_SIZE[0],
+                            position=(50 - UIConstants.MENU_IMAGE_SIZE[0]/2,
                                       UIConstants.SCREEN_HEIGHT - UIConstants.MENU_MARGIN - UIConstants.MENU_IMAGE_SIZE[1]),
                             size = UIConstants.MENU_IMAGE_SIZE),
             # MenuButtonImage('WiFi',
