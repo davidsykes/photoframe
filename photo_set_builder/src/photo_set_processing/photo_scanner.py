@@ -6,6 +6,7 @@ class PhotoScanner:
         '.jpg',
         '.jpeg',
         '.png',
+        '.bmp'
     }
     EXCLUDED_EXTENSIONS = {
         '.json',
