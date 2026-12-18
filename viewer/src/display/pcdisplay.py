@@ -66,6 +66,6 @@ class PCSystemDisplay:
         return text
 
     def draw_rendered_text(self,
-                           rendered_text,
-                           position):
+                           rendered_text:str,
+                           position:tuple[float, float]):
         print(f'Draw text >>>{rendered_text}<<< in colour at {position} size font')

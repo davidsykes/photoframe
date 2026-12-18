@@ -1,10 +1,12 @@
-from viewer.src.data.wifi_networks import WiFiNetworks
+
+from viewer.src.wifi.wifi_controller import WiFiController
+
 
 class SSIDConnector:
-    def __init__(self, wifi_controller):
+    def __init__(self, wifi_controller:WiFiController):
         self._wifi_controller = wifi_controller
 
-    def connect(self, ssid, password):
+    def connect(self, ssid:str, password:str):
         try:
             self._wifi_controller.delete_connection(ssid)
             return self._wifi_controller.connect(ssid, password)

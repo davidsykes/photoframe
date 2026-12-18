@@ -2,7 +2,7 @@
 class MenuText:
     def __init__(self,
                  text:str,
-                 position:tuple[float, float, float, float],
+                 position:tuple[float, float],
                  font:int=0):
         self._text = text
         self._position = position

@@ -72,7 +72,6 @@ class PiSystemDisplay:
         self._print_y = 0
 
     def scale_image(self, image, size):
-        print(f'Scale {image} to {size}')
         iw, ih = image.get_size()
         sw, sh = size[0], size[1]
 
@@ -181,8 +180,8 @@ class PiSystemDisplay:
         return rendered_text
 
     def draw_rendered_text(self,
-                           rendered_text,
-                           position):
+                           rendered_text:str,
+                           position:tuple[float, float]):
         scaled_position = (position[0] * self._screen_size[0] / 100,
                            position[1] * self._screen_size[1] / 100)
         self.screen.blit(rendered_text, scaled_position)

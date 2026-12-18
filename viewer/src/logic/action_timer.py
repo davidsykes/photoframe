@@ -11,10 +11,8 @@ class ActionTimer:
         self._counts = 10
 
         if callable(time_between_checks):
-            system_operations.log(f'Action timer {name} has callable')
             self._get_time_between_checks = time_between_checks
         else:
-            system_operations.log(f'Action timer {name} has time type {type(time_between_checks)} = {time_between_checks}')
             self._get_time_between_checks = lambda: time_between_checks
 
         self._last_time = 0
@@ -26,8 +24,6 @@ class ActionTimer:
             tbc = int(self._get_time_between_checks())
             if self._counts > 0:
                 self._counts -= 1
-                self._system_operations.log(f'{self._name} Now is {now}')
-                self._system_operations.log(f'{self._name} tbc is {tbc} {type(tbc)}')
             if now >= self._last_time + tbc:
                 self._last_time = now
                 return self._action()

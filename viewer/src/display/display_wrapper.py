@@ -6,8 +6,8 @@ class DisplayWrapper:
         self._display_scaler = display_scaler
 
     def draw_text(self,
-                  text,
-                  position):
+                  text:str,
+                  position:tuple[float, float]):
         rendered_text = self._display.render_text(text)
         self._display.draw_rendered_text(
             rendered_text,
