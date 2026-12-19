@@ -6,7 +6,7 @@ class SSIDConnector:
     def __init__(self, wifi_controller:WiFiController):
         self._wifi_controller = wifi_controller
 
-    def connect(self, ssid:str, password:str):
+    def connect(self, ssid:str, password:str) -> str:
         try:
             self._wifi_controller.delete_connection(ssid)
             return self._wifi_controller.connect(ssid, password)

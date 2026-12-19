@@ -1,16 +1,19 @@
 from functools import partial
+from common.src.system_operations import SystemOperations
 from viewer.src.menus.framework.menu_items.menu_button_text import MenuButtonText
 from viewer.src.menus.framework.menu_items.menu_text import MenuText
 from viewer.src.menus.framework.photo_frame_menu import PhotoFrameMenu
 from viewer.src.menus.framework.ui_constants import UIConstants
+from viewer.src.wifi.hotspot_elucidator import HotSpotElucidator
+from viewer.src.wifi.ssid_connector import SSIDConnector
 
 
 class WiFiMenu(PhotoFrameMenu):
     def __init__(self,
-                 system_operations,
-                 hotspot_elucidator,
-                 ssid_connector,
-                 wifi):
+                 system_operations:SystemOperations,
+                 hotspot_elucidator:HotSpotElucidator,
+                 ssid_connector:SSIDConnector,
+                 wifi:str):
         self._system_operations = system_operations
         self._hotspot_elucidator = hotspot_elucidator
         self._ssid_connector = ssid_connector
@@ -46,7 +49,7 @@ class WiFiMenu(PhotoFrameMenu):
             display.print_text(s)
         PhotoFrameMenu.render(self, display)
 
-    def add_wifi_buttons(self, wifi):
+    def add_wifi_buttons(self, wifi:str):
         wifis = wifi.split(',') if wifi else []
         y = 30
         for w in wifis:

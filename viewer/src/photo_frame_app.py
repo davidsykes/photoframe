@@ -4,12 +4,12 @@ from common.src.action_result_recorder import ActionResultRecorder
 from common.src.config_file_updater import ConfigFileUpdater
 from common.src.remote_files_retriever import RemoteFilesRetriever
 from common.src.config_file_loader import ConfigFileLoader
+from common.src.system_operations import SystemOperations
 from common.src.whole_project_configuration import WholeProjectConfiguration
 from viewer.src.awake_periods.awake_decider import AwakeDecider
 from viewer.src.awake_periods.awake_schedule import AwakeSchedule
 from viewer.src.awake_periods.awake_schedule_checker import AwakeScheduleChecker
 from viewer.src.cycle_stop_detector import CycleStopDetector
-from viewer.src.database.database_value import DatabaseValue
 from viewer.src.database.photo_frame_database import PhotoFrameDatabase
 from viewer.src.display.display_on_off_controller import DisplayOnOffController
 from viewer.src.display.display_scaler import DisplayScaler
@@ -24,7 +24,7 @@ from viewer.src.main.main_loop import MainLoop
 from viewer.src.menus.definitions.integer_value_modifier_menu import IntegerValueModifierMenu
 from viewer.src.menus.definitions.settings_menu import SettingsMenu
 from viewer.src.menus.definitions.time_modifier_menu import TimeModifierMenu
-from viewer.src.menus.definitions.wifi_menu import WiFiMenu
+from viewer.src.menus.definitions.wifi_menu2 import WiFiMenu2
 from viewer.src.menus.framework.event_handler import EventHandler
 from viewer.src.menus.framework.events_handler import EventsHandler
 from viewer.src.menus.definitions.first_menu import FirstMenu
@@ -281,7 +281,7 @@ class PhotoFrameApp:
                            display_on_off_controller,
                            random_monitor,
                            display,
-                           system_operations,
+                           system_operations:SystemOperations,
                            historic_photo_chooser,
                            awake_schedule,
                            image_display_duration_seconds_value_wrapper,
@@ -305,13 +305,19 @@ class PhotoFrameApp:
                                        image_display_duration_seconds_value_wrapper)
         menu_navigator.add_menu('time_modifier', TimeModifierMenu())
         menu_navigator.add_menu('value_modifier', IntegerValueModifierMenu())
+
         wifi_controller = WiFiController(subprocess_wrapper)
         hotspot_elucidator = HotSpotElucidator(wifi_controller)
         ssid_connector = SSIDConnector(wifi_controller)
-        menu_navigator.add_menu('wifi_menu', WiFiMenu(system_operations,
-                                                      hotspot_elucidator,
-                                                      ssid_connector,
-                                                      wifi))
+        # menu_navigator.add_menu('wifi_menuXX', WiFiMenu(system_operations,
+        #                                               hotspot_elucidator,
+        #                                               ssid_connector,
+        #                                               wifi))
+        menu_navigator.add_menu('wifi_menu', WiFiMenu2(system_operations,
+                                                      ssid_connector))
+
+
+
         settings_menu = SettingsMenu(menu_navigator, debug_menu, awake_decider)
 
         first_menu = FirstMenu(menu_handler, settings_menu, debug_menu,

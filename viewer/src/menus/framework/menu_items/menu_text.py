@@ -14,5 +14,5 @@ class MenuText:
             self._position
         )
 
-    def update_text(self, text):
+    def update_text(self, text:str):
         self._text = text

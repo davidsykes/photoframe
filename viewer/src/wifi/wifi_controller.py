@@ -18,7 +18,7 @@ class WiFiController:
                    ]
         return self._subprocess_wrapper.run_return_stdout(command)
 
-    def connect(self, ssid:str, password:str):
+    def connect(self, ssid:str, password:str) -> str:
         command = ['nmcli',
                    'dev',
                    'wifi',

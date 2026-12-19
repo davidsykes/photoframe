@@ -13,11 +13,13 @@ class EventsEmulator:
     def _set_initial_events(self):
         self.set_events([
             (0.1, 20, 20),
-            (0.2, UIConstants.MENU_MARGIN+1, 91),
-            (0.3, UIConstants.LONG_BUTTON_LEFT+1, 81),
-            (0.4, 11, 41),
-            (0.5, 11, 51),
-            (0.6, 11, 21),
+            (0.2, UIConstants.SCREEN_WIDTH - UIConstants.MENU_MARGIN -UIConstants.MENU_IMAGE_SIZE[0],
+                                      UIConstants.SCREEN_HEIGHT - UIConstants.MENU_MARGIN - UIConstants.MENU_IMAGE_SIZE[1]),
+            (0.3, 30 - UIConstants.MENU_IMAGE_SIZE[0]/2,
+                                      UIConstants.SCREEN_HEIGHT - UIConstants.MENU_MARGIN - UIConstants.MENU_IMAGE_SIZE[1]),
+            (0.4, 11, 21),
+            # (0.5, 11, 51),
+            # (0.6, 11, 21),
             ]
         )
 
@@ -37,6 +39,6 @@ class EventsEmulator:
         current_event = self._events[self._next_event]
         if current_time >= current_event[0]:
             self._next_event += 1
-            self._system_operations.log(f'EVENT {current_event[1]}')
+            self._system_operations.log(f'#### EVENT {current_event[1]} ####')
             return current_event[1]
         return []
