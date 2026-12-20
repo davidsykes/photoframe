@@ -1,4 +1,3 @@
-from enum import Enum, auto
 from pathlib import Path
 from common.src.action_result_recorder import ActionResultRecorder
 from common.src.config_file_updater import ConfigFileUpdater
@@ -14,6 +13,7 @@ from viewer.src.data.command_line_options import CommandLineOptions
 from viewer.src.database.photo_frame_database import PhotoFrameDatabase
 from viewer.src.display.display_on_off_controller import DisplayOnOffController
 from viewer.src.display.display_scaler import DisplayScaler
+from viewer.src.display.display_type import DisplayType
 from viewer.src.display.display_wrapper import DisplayWrapper
 from viewer.src.display.image_provider import ImageProvider
 from common.src.subprocess_wrapper import SubprocessWrapper
@@ -59,9 +59,6 @@ from viewer.src.wifi.hotspot_elucidator import HotSpotElucidator
 from viewer.src.wifi.ssid_connector import SSIDConnector
 from viewer.src.wifi.wifi_controller import WiFiController
 
-class DisplayType(Enum):
-    PC_TEST_VERSION = auto()
-    PI_DISPLAY_VERSION = auto()
 
 class PhotoFrameApp:
     def __init__(self, command_line_options:CommandLineOptions):

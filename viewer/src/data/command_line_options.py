@@ -1,8 +1,8 @@
-from viewer.src.photo_frame_app import DisplayType
+from viewer.src.display.display_type import DisplayType
 
 
 class CommandLineOptions:
-    def __init__(self, argv):
+    def __init__(self, argv:list[str]):
         self.display_type = DisplayType.PI_DISPLAY_VERSION
         self.run_new_code = False
         self.always_awake = False
