@@ -7,14 +7,14 @@ class ConfigFile:
         self.config = data
         self.file_name = file_name
 
-    def get(self, key:str) -> str:
+    def get(self, key:str) -> Any:
         if key in self.config:
             return self.config[key]
         else:
             raise Exception(
                 f"Key '{key}' not found in configuration file '{self.file_name}'.")
 
-    def get_or_default(self, key:str, default:str|bool) -> str|bool:
+    def get_or_default(self, key:str, default:Any) -> Any:
         if key in self.config:
             return self.config[key]
         return default

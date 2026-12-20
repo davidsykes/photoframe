@@ -15,7 +15,7 @@ class NewAppOrNewPhotosDetectorTests(unittest.TestCase):
         self.out.poll()
 
         self.remote_config_version_loader.get_config_data.return_value =(
-            RemoteConfigData('4.5.6', 'photo folders'))
+            RemoteConfigData('4.5.6', ['photo folders'], []))
         with self.assertRaises(ViewerExitException) as context:
             self.out.poll()
         self.assertEqual(str(context.exception),
@@ -29,7 +29,7 @@ class NewAppOrNewPhotosDetectorTests(unittest.TestCase):
 
         self.system_operations.log.reset_mock()
         self.remote_config_version_loader.get_config_data.return_value =(
-            RemoteConfigData('4.5.6', 'photo folders'))
+            RemoteConfigData('4.5.6', ['photo folders'], []))
         with self.assertRaises(ViewerExitException) as context:
             self.out.poll()
         self.assertEqual(str(context.exception),
@@ -41,7 +41,7 @@ class NewAppOrNewPhotosDetectorTests(unittest.TestCase):
     def setUp(self):
         self.remote_config_version_loader = Mock(spec=RemoteConfigDataLoader)
         self.remote_config_version_loader.get_config_data.return_value =(
-            RemoteConfigData('1.2.3', 'photo folders'))
+            RemoteConfigData('1.2.3', ['photo folders'], []))
         self.system_operations = Mock(spec=SystemOperations)
         self.out = NewAppOrNewPhotosDetector(
             self.remote_config_version_loader,

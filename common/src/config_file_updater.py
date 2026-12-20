@@ -16,7 +16,7 @@ class ConfigFileUpdater:
         self._sys_operations = sys_operations
         self._status_updater = status_updater
 
-    def update_config_file(self, remote_url, local_file_path):
+    def update_config_file(self, remote_url:str, local_file_path:Path):
         local_file_path = Path(local_file_path)
         temp_local_file_path = local_file_path.with_suffix('.new')
         success = False

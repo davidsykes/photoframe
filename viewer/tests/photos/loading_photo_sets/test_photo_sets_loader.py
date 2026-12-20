@@ -33,7 +33,8 @@ class PhotoSetsLoaderTests(unittest.TestCase):
         self.photo_sets_path = Path('photo sets path')
         self.remote_config_data = RemoteConfigData(
             'version',
-            'bla bla')
+            ['bla bla'],
+            [])
         self.photo_set_date_retriever = Mock(spec=PhotoSetDateRetriever)
         self.photo_set_date_retriever.get_photo_set_date = self.mock_get_photo_set_date
         self.photo_set_1 = PhotoSet('Set 1', 'Set 1 images', 1)

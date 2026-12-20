@@ -22,8 +22,6 @@ class WiFiMenu2(PhotoFrameMenu):
             ('SSID2', 'PWD2')
         ]
         self._statuses = self.create_statuses()
-        print(f'WiFiMenu2: statuses = {self._statuses}')
-        print(f'WiFiMenu2: statuses = {self._statuses[0]}')
         self._base_buttons = [ # type: ignore
             # self._status_text,
             # self._ssid_text,
