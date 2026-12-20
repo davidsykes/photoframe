@@ -22,12 +22,13 @@ class SSIDConnectorTests(unittest.TestCase):
 
         self.assertEqual(result, 'Connection result')
         
-    def test_if_delete_throws_an_exception_the_error_is_returned(self):
+    def test_if_delete_throws_an_exception_the_error_is_ignored(self):
         self.wifi_controller.delete_connection.side_effect = Exception("Delete Exception")
+        self.wifi_controller.connect.return_value = 'Connection result'
 
         result = self.out.connect('ssid', 'password')
         
-        self.assertEqual(result, 'Wifi Connect Error: Delete Exception')
+        self.assertEqual(result, 'Connection result')
         
     def test_if_connect_throws_an_exception_the_error_is_returned(self):
         self.wifi_controller.connect.side_effect = Exception("Connect Exception")

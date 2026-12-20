@@ -45,6 +45,5 @@ class WiFiMenu2(PhotoFrameMenu):
         self._system_operations.log(f'Try 1 result = "{result}"')
         status_.update_text(result)
 
-
     def ok(self):
         pass
