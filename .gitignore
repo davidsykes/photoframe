@@ -8,3 +8,4 @@ logs
 remote_viewer_config.json
 photoframe.db
 photo_set_builder/photo_set_builder_config.json
+documents/passwords.txt

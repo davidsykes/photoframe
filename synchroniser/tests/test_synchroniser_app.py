@@ -1,3 +1,4 @@
+from pathlib import Path
 import unittest
 from unittest.mock import Mock
 from common.src.config_file import ConfigFile
@@ -14,7 +15,7 @@ class TestSynchroniserApp(unittest.TestCase):
         self.out.sync()
 
         self.remote_config_loader.load_config.assert_called_once_with(
-            'remote_config_url'
+            'remote config url'
         )
         self.photo_collections.initialise.assert_called_once_with(
             'list of unfiltered photo folders'
@@ -31,10 +32,10 @@ class TestSynchroniserApp(unittest.TestCase):
 
     def setUp(self):
         whole_project_config = Mock(spec = WholeProjectConfiguration)
-        whole_project_config.remote_config_url = 'remote_config_url'
+        whole_project_config.remote_config_url = 'remote config url'
         self.remote_config_loader = Mock(RemoteConfigLoader)
         self.remote_config_loader.load_config.return_value = (
-            ConfigFile({"photo_folders": 'list of unfiltered photo folders' }, 'test'))
+            ConfigFile({"photo_folders": 'list of unfiltered photo folders' }, Path('test')))
         self.photo_collections = Mock(PhotoCollections)
         self.photo_folders_synchroniser = Mock(PhotoFoldersSynchroniser)
         self.photo_folders_remover = Mock(PhotoFoldersRemover)

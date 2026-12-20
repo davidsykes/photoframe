@@ -29,8 +29,9 @@ def main() -> int:
         system_operations.error(f'Main Loop Exception: {e}')
         log_trace(system_operations,
                   traceback.format_exc().splitlines())
+    return 0
 
-def log_trace(system_operations, trace):
+def log_trace(system_operations:SystemOperations, trace:list[str]):
     for t in trace:
         system_operations.error(t)
 

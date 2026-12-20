@@ -10,6 +10,7 @@ from viewer.src.awake_periods.awake_decider import AwakeDecider
 from viewer.src.awake_periods.awake_schedule import AwakeSchedule
 from viewer.src.awake_periods.awake_schedule_checker import AwakeScheduleChecker
 from viewer.src.cycle_stop_detector import CycleStopDetector
+from viewer.src.data.command_line_options import CommandLineOptions
 from viewer.src.database.photo_frame_database import PhotoFrameDatabase
 from viewer.src.display.display_on_off_controller import DisplayOnOffController
 from viewer.src.display.display_scaler import DisplayScaler
@@ -63,16 +64,16 @@ class DisplayType(Enum):
     PI_DISPLAY_VERSION = auto()
 
 class PhotoFrameApp:
-    def __init__(self, command_line_options):
+    def __init__(self, command_line_options:CommandLineOptions):
         self._command_line_options = command_line_options
 
-    def run(self, system_operations, PROJECT_ROOT):
+    def run(self, system_operations:SystemOperations, PROJECT_ROOT:Path):
         config_file_loader = ConfigFileLoader(system_operations)
         whole_project_configuration = WholeProjectConfiguration(
             config_file_loader
         )
         viewer_config_file_name = "viewer/viewer_config.json"
-        viewer_configuration = config_file_loader.load_config_file(viewer_config_file_name)
+        viewer_configuration = config_file_loader.load_config_file(Path(viewer_config_file_name))
         if viewer_configuration is None:
             return 1
         images_folder = Path(whole_project_configuration.images_folder)

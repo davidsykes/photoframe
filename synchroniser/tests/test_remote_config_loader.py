@@ -22,7 +22,7 @@ class TestRemoteConfigLoader(unittest.TestCase):
         self.assertEqual(config, self.loaded_config)
 
     def setUp(self):
-        self.remote_config_url = 'remote_config_url'
+        self.remote_config_url = 'remote config url'
         self.working_folder = 'working_folder'
         self.local_config_name = 'local_config_name'
         self.config_file_updater = Mock(spec=ConfigFileUpdater)

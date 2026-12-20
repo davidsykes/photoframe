@@ -71,7 +71,7 @@ class SystemOperations:
         self.logger.info(message)
         print(f'{self.log_indent}--- {message}')
 
-    def error(self, message):
+    def error(self, message:str):
         self.logger.error(message)
         print(f'{self.log_indent}!!! {message}')
 

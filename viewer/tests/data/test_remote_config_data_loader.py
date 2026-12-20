@@ -13,7 +13,7 @@ class RemoteConfigDataLoaderTests(unittest.TestCase):
         self.assertEqual(config_data.version, '1.2.3')
         self.assertEqual(config_data.photo_folders, 'photo set data')
         self.config_file_updater.update_config_file.assert_called_once_with(
-            'remote_config_url',
+            'remote config url',
             'local_config.json')
         self.config_file_loader.load_config_file.assert_called_once_with(
             'local_config.json')
@@ -36,10 +36,10 @@ class RemoteConfigDataLoaderTests(unittest.TestCase):
             self.config_file_updater,
             self.config_file_loader,
             self.status_updater,
-            'remote_config_url',
+            'remote config url',
             'local_config.json')
 
-    def mock_get(self, value):
+    def mock_get(self, value:str):
         if (value == 'version'):
             return '1.2.3'
         if (value == 'photo_folders'):

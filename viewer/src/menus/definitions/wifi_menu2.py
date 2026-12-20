@@ -31,7 +31,7 @@ class WiFiMenu2(PhotoFrameMenu):
             MenuButtonText('Try 1',
                            action=self.try1,
                            position=(10, 20),
-                           size=UIConstants.SMALL_BUTTON_SIZE),
+                           size=(10,5)),
             self._statuses[0],
             MenuButtonText('Ok',
                            action=self.ok,
@@ -53,7 +53,7 @@ class WiFiMenu2(PhotoFrameMenu):
     #     self._password = ''
 
     def create_statuses(self) -> list[MenuText]:
-        return [MenuText(f'Initialising {i[1]}', (10, 5)) for i in self._attempts]
+        return [MenuText(f'Initialising {x[1]}', (30, i*10)) for i, x in enumerate(self._attempts)]
 
     def try1(self):
         self.try0(self._attempts[0], self._statuses[0])
