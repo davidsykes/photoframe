@@ -192,7 +192,8 @@ class PhotoFrameApp:
             historic_photo_chooser,
             awake_schedule,
             image_display_duration_seconds_value_wrapper,
-            whole_project_configuration.wifi
+            whole_project_configuration.wifi,
+            initial_remote_config_data.photo_types
         )
 
         image_from_file_loader = ImageFromFileLoader(display)
@@ -283,7 +284,8 @@ class PhotoFrameApp:
                            historic_photo_chooser,
                            awake_schedule,
                            image_display_duration_seconds_value_wrapper,
-                           wifi):
+                           wifi,
+                           photo_types:list[str]):
         pid_rss_extractor = PIDRSSExtractor()
         memory_monitor = MemoryMonitor(
             subprocess_wrapper,
@@ -312,7 +314,8 @@ class PhotoFrameApp:
         #                                               ssid_connector,
         #                                               wifi))
         menu_navigator.add_menu('wifi_menu', WiFiMenu2(system_operations,
-                                                      ssid_connector))
+                                                      ssid_connector,
+                                                      photo_types))
 
 
 
