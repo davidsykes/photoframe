@@ -100,7 +100,6 @@ class PhotoFrameApp:
         initial_remote_config_data = remote_config_version_loader.get_config_data()
         new_app_or_new_photos_detector = NewAppOrNewPhotosDetector(
             remote_config_version_loader,
-            system_operations,
             initial_remote_config_data.version
         )
         time_between_version_checks_seconds = viewer_configuration.get(
