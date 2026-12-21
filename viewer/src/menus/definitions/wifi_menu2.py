@@ -39,7 +39,7 @@ class WiFiMenu2(PhotoFrameMenu):
 
     def get_ptype(self, i:int):
         if len(self._photo_types) >= i+1:
-            return self._photo_types[i] + self._ptarget3[i]
+            return self._ptarget3[i] + self._photo_types[i]
         return 'unkown type'
 
     def try1(self):
