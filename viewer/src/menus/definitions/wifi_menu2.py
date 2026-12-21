@@ -17,7 +17,7 @@ class WiFiMenu2(PhotoFrameMenu):
         self._photo_types = photo_types
         self._ptargets = ['ParkAvenue', 'TALKTALK589D1A', 'a907']
         self._ptargets2 = [self.try1, self.try2, self.try3]
-        self._ptarget3 = ['ParkAvenue', 'TALKTALK589D1A', '?thisisthe']
+        self._ptarget3 = ['DD', '837DD4958D536', '?thisisthe']
 
         self._base_buttons:list[Any] = []
 
