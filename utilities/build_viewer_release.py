@@ -63,7 +63,7 @@ def build_release(version: str) -> Path:
 
     zip_path = OUTPUT_FOLDER / f"viewer-{version}.zip"
 
-    release_metadata = {
+    release_metadata:dict[str, int | str] = {
         "manifest_version": 1,
         "viewer_version": version,
     }
