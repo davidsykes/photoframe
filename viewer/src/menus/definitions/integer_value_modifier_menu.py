@@ -51,7 +51,7 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
         self.update_display_value(getter())
 
     def update_display_value(self, display_value):
-        self.display_value = display_value
+        self.display_value = int(display_value)
         self.update_display_value_text()
 
     def update_display_value_text(self):
