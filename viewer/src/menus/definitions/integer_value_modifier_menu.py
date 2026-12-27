@@ -1,5 +1,4 @@
 from viewer.src.menus.framework.menu_action import MenuAction
-from viewer.src.menus.framework.menu_coordinates_generator import MenuCoordinatesGenerator
 from viewer.src.menus.framework.menu_items.menu_button_image import MenuButtonImage
 from viewer.src.menus.framework.menu_items.menu_button_text import MenuButtonText
 from viewer.src.menus.framework.menu_items.menu_text import MenuText
@@ -9,11 +8,10 @@ from viewer.src.menus.framework.ui_constants import UIConstants
 
 class IntegerValueModifierMenu(PhotoFrameMenu):
     def __init__(self):
-        mc = MenuCoordinatesGenerator()
         self._title =  MenuText('----------',
-                                mc.wide(40))
+                                (40,10))
         self._value_display = MenuText('--',
-                                       mc.button(40, 40))
+                                       (42, 42))
         buttons = [
             self._title,
             self._value_display,
