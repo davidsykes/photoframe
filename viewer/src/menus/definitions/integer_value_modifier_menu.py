@@ -13,7 +13,7 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
         self._title =  MenuText('----------',
                                 mc.wide(10))
         self._value_display = MenuText('--',
-                                       mc.button(30, 35))
+                                       mc.button(30, 45))
         buttons = [
             self._title,
             self._value_display,
@@ -21,28 +21,21 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
                             'viewer/src/data/arrow_circle_up.png',
                            action=self.value_up,
                            rect_xywh=(33,
-                                      20,
+                                      30,
                                       UIConstants.BUTTON_WIDTH,
                                       UIConstants.BUTTON_HEIGHT)
                             ),
-            MenuButtonText('+',
-                           action=self.value_up,
-                           rect_xywh=(30,
-                                      30,
+            MenuButtonImage('Value Down',
+                            'viewer/src/data/arrow_circle_down.png',
+                           action=self.value_down,
+                           rect_xywh=(33,
+                                      50,
                                       UIConstants.BUTTON_WIDTH,
-                                      UIConstants.BUTTON_HEIGHT),
-                            alt_name='value up'
-                       ),
-            MenuButtonText('-',
-                           rect_xywh=(30,
-                                      40,
-                                      UIConstants.BUTTON_WIDTH,
-                                      UIConstants.BUTTON_HEIGHT),
-                            action=self.value_down,
-                            alt_name='value down'),
+                                      UIConstants.BUTTON_HEIGHT)
+                            ),
             MenuButtonText('Ok',
                            rect_xywh=(30,
-                                      50,
+                                      60,
                                       UIConstants.BUTTON_WIDTH,
                                       UIConstants.BUTTON_HEIGHT),
                             action=self.ok)
