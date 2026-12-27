@@ -9,7 +9,7 @@ from viewer.src.menus.framework.ui_constants import UIConstants
 class IntegerValueModifierMenu(PhotoFrameMenu):
     def __init__(self):
         self._title =  MenuText('----------',
-                                (40,10))
+                                (36,10))
         self._value_display = MenuText('--',
                                        (41, 42))
         buttons = [
