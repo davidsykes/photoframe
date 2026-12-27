@@ -11,16 +11,16 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
     def __init__(self):
         mc = MenuCoordinatesGenerator()
         self._title =  MenuText('----------',
-                                mc.wide(10))
+                                mc.wide(40))
         self._value_display = MenuText('--',
-                                       mc.button(30, 45))
+                                       mc.button(40, 40))
         buttons = [
             self._title,
             self._value_display,
             MenuButtonImage('Value Up',
                             'viewer/src/data/arrow_circle_up.png',
                            action=self.value_up,
-                           rect_xywh=(33,
+                           rect_xywh=(40,
                                       30,
                                       UIConstants.BUTTON_WIDTH,
                                       UIConstants.BUTTON_HEIGHT)
@@ -28,13 +28,13 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
             MenuButtonImage('Value Down',
                             'viewer/src/data/arrow_circle_down.png',
                            action=self.value_down,
-                           rect_xywh=(33,
+                           rect_xywh=(40,
                                       50,
                                       UIConstants.BUTTON_WIDTH,
                                       UIConstants.BUTTON_HEIGHT)
                             ),
             MenuButtonText('Ok',
-                           rect_xywh=(30,
+                           rect_xywh=(40,
                                       60,
                                       UIConstants.BUTTON_WIDTH,
                                       UIConstants.BUTTON_HEIGHT),
