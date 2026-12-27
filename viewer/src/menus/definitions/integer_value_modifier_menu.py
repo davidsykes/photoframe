@@ -1,5 +1,6 @@
 from viewer.src.menus.framework.menu_action import MenuAction
 from viewer.src.menus.framework.menu_coordinates_generator import MenuCoordinatesGenerator
+from viewer.src.menus.framework.menu_items.menu_button_image import MenuButtonImage
 from viewer.src.menus.framework.menu_items.menu_button_text import MenuButtonText
 from viewer.src.menus.framework.menu_items.menu_text import MenuText
 from viewer.src.menus.framework.photo_frame_menu import PhotoFrameMenu
@@ -16,6 +17,14 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
         buttons = [
             self._title,
             self._value_display,
+            MenuButtonImage('Value Up',
+                            'viewer/src/data/arrow_circle_up.png',
+                           action=self.value_up,
+                           rect_xywh=(30,
+                                      20,
+                                      UIConstants.BUTTON_WIDTH,
+                                      UIConstants.BUTTON_HEIGHT)
+                            ),
             MenuButtonText('+',
                            action=self.value_up,
                            rect_xywh=(30,
