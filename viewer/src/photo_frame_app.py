@@ -303,7 +303,7 @@ class PhotoFrameApp:
                                        awake_schedule,
                                        image_display_duration_seconds_value_wrapper)
         menu_navigator.add_menu('time_modifier', TimeModifierMenu())
-        menu_navigator.add_menu('value_modifier', IntegerValueModifierMenu())
+        menu_navigator.add_menu('value_modifier', IntegerValueModifierMenu(system_operations))
 
         wifi_controller = WiFiController(subprocess_wrapper)
         hotspot_elucidator = HotSpotElucidator(wifi_controller)
@@ -323,6 +323,6 @@ class PhotoFrameApp:
         first_menu = FirstMenu(menu_handler, settings_menu, debug_menu,
                                historic_photo_chooser)
         menu_handler.set_main_menu(first_menu)
-        event_handler = EventHandler(menu_handler)
+        event_handler = EventHandler(menu_handler, system_operations)
         events_handler = EventsHandler(display, event_handler, awake_decider)
         return events_handler, menu_handler
