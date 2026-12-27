@@ -20,7 +20,7 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
             MenuButtonImage('Value Up',
                             'viewer/src/data/arrow_circle_up.png',
                            action=self.value_up,
-                           rect_xywh=(30,
+                           rect_xywh=(33,
                                       20,
                                       UIConstants.BUTTON_WIDTH,
                                       UIConstants.BUTTON_HEIGHT)
