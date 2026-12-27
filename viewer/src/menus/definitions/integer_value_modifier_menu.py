@@ -11,7 +11,7 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
         self._title =  MenuText('----------',
                                 (40,10))
         self._value_display = MenuText('--',
-                                       (42, 42))
+                                       (40, 42))
         buttons = [
             self._title,
             self._value_display,
@@ -32,7 +32,7 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
                                       UIConstants.BUTTON_HEIGHT)
                             ),
             MenuButtonText('Ok',
-                           rect_xywh=(40,
+                           rect_xywh=(34,
                                       60,
                                       UIConstants.BUTTON_WIDTH,
                                       UIConstants.BUTTON_HEIGHT),
