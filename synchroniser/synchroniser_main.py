@@ -50,7 +50,6 @@ def main() -> int:
         action_result_logger)
 
     config_file_updater = ConfigFileUpdater(
-        #remote_files_retriever,
         remote_files_retriever_retry,
         config_file_loader,
         system_operations,
