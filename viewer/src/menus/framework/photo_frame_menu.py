@@ -31,7 +31,7 @@ class PhotoFrameMenu:
                     return v
         return None
 
-    def activate_control(self, button_name):
+    def activate_control(self, button_name:str) -> None:
         for control in self._controls:
             if hasattr(control, 'activate'):
                 if control.name == button_name:
