@@ -10,6 +10,7 @@ from viewer.src.awake_periods.awake_schedule import AwakeSchedule
 from viewer.src.awake_periods.awake_schedule_checker import AwakeScheduleChecker
 from viewer.src.cycle_stop_detector import CycleStopDetector
 from viewer.src.data.command_line_options import CommandLineOptions
+from viewer.src.data.photo_set import PhotoSet
 from viewer.src.database.photo_frame_database import PhotoFrameDatabase
 from viewer.src.display.display_on_off_controller import DisplayOnOffController
 from viewer.src.display.display_scaler import DisplayScaler
@@ -242,8 +243,8 @@ class PhotoFrameApp:
     def build_random_photo_selector_module(self,
                                            system_operations,
                                            image_display_duration_seconds_value_wrapper,
-                                           randomiser,
-                                           photo_sets,
+                                           randomiser:Randomiser,
+                                           photo_sets:list[PhotoSet],
                                            photo_history,
                                            random_monitor):
         random_photo_set_selector = RandomPhotoSetSelector(
