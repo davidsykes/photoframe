@@ -7,8 +7,7 @@ from viewer.src.menus.framework.ui_constants import UIConstants
 
 
 class IntegerValueModifierMenu(PhotoFrameMenu):
-    def __init__(self, system_operations):
-        self._system_operations = system_operations
+    def __init__(self):
         self._title =  MenuText('----------',
                                 (36,10))
         self._value_display = MenuText('--',
@@ -60,14 +59,10 @@ class IntegerValueModifierMenu(PhotoFrameMenu):
         )
 
     def value_up(self):
-        self._system_operations.log(
-            f'UP "{self.display_value}" {type(self.display_value)}')
         self.update_display_value(
             self.display_value + 1)
 
     def value_down(self):
-        self._system_operations.log(
-            f'DOWN "{self.display_value}" {type(self.display_value)}')
         if self.display_value > 0:
             self.update_display_value(
                 self.display_value - 1)

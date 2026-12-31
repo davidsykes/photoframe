@@ -3,7 +3,7 @@ from viewer.src.photos.photo_history import PhotoHistory
 
 class HistoricPhotoChooser:
     def __init__(self, photo_history:PhotoHistory):
-        self._photo_history:list[str] = photo_history
+        self._photo_history = photo_history
         self._current_index:int | None = None
 
     def enable(self):

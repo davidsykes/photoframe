@@ -219,7 +219,7 @@ class PhotoFrameApp:
             display_on_off_controller.display_on()
 
     def load_photo_sets(self,
-                        system_operations,
+                        system_operations:SystemOperations,
                         remote_config_data,
                         path_to_photo_sets,
                         status_updater):
