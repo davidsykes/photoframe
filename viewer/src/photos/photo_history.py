@@ -19,3 +19,6 @@ class PhotoHistory:
         if photo in self._history:
             return True
         return False
+
+    def delete_photo(self, photo:str):
+        raise 'booo'

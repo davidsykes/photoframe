@@ -9,6 +9,7 @@ from viewer.src.menus.framework.menu_items.menu_text import MenuText
 from viewer.src.menus.framework.menu_items.menu_touch_area import MenuTouchArea
 from viewer.src.menus.framework.photo_frame_menu import PhotoFrameMenu
 from viewer.src.menus.framework.ui_constants import UIConstants
+from viewer.src.photos.deletion.photo_deleter import PhotoDeleter
 from viewer.src.photos.historic_photo_chooser import HistoricPhotoChooser
 
 
@@ -17,7 +18,8 @@ class FirstMenu(PhotoFrameMenu):
                  menu_handler:MenuHandler,
                  settings_menu:SettingsMenu,
                  debug_menu:DebugMenu,
-                 historic_photo_chooser:HistoricPhotoChooser):
+                 historic_photo_chooser:HistoricPhotoChooser,
+                 photo_deleter:PhotoDeleter):
         buttons:list[MenuControl|MenuText] = [
             MenuButtonImage('Debug',
                             'viewer/src/data/debug.png',
@@ -52,6 +54,7 @@ class FirstMenu(PhotoFrameMenu):
         self._settings_menu = settings_menu
         self._debug_menu = debug_menu
         self._historic_photo_chooser = historic_photo_chooser
+        self._photo_deleter = photo_deleter
         self._debug_menu_enabled = False
 
     def render(self, display:DisplayProtocol):
@@ -81,4 +84,6 @@ class FirstMenu(PhotoFrameMenu):
         return MenuAction.NONE
 
     def delete_photo(self):
+        current_photo = self._historic_photo_chooser.get_current_photo()
+        self._photo_deleter.delete_photo(current_photo)
         return MenuAction.NONE
