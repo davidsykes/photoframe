@@ -84,6 +84,7 @@ class FirstMenu(PhotoFrameMenu):
         return MenuAction.NONE
 
     def delete_photo(self):
-        current_photo = self._historic_photo_chooser.get_current_photo()
-        self._photo_deleter.delete_photo(current_photo)
+        current_photo = self._historic_photo_chooser.choose_historic_photo()
+        if current_photo is not None:
+            self._photo_deleter.delete_photo(current_photo)
         return MenuAction.NONE

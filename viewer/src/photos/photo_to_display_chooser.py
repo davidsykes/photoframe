@@ -16,7 +16,7 @@ class PhotoToDisplayChooser:
     def choose_photo(self):
         if not self._awake_decider.are_we_awake():
             return None
-        photo = self._historic_photo_chooser.choose_previous_photo()
+        photo = self._historic_photo_chooser.choose_historic_photo()
         if photo is not None:
             return photo
         photo = self._sequential_photo_chooser.choose_next_photo()

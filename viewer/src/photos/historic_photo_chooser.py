@@ -23,7 +23,7 @@ class HistoricPhotoChooser:
             if self._current_index > 0:
                 self._current_index -= 1
 
-    def choose_previous_photo(self) -> str | None:
+    def choose_historic_photo(self) -> str | None:
         if self._current_index is None:
             return None
         return self._photo_history[self._current_index]

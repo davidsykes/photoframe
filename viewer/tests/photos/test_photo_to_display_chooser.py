@@ -9,7 +9,7 @@ from viewer.src.photos.sequential_photos.next_photo_to_show_cache import NextPho
 class PhotoToDisplayChooserTests(unittest.TestCase):
     def test_not_being_awake_is_the_primary_decider(self):
         self.awake_decider.are_we_awake.return_value = False
-        self.historic_photo_chooser.choose_previous_photo.return_value = 'last'
+        self.historic_photo_chooser.choose_historic_photo.return_value = 'last'
         self.sequential_photo_chooser.choose_next_photo.return_value = 'next'
 
         result = self.out.choose_photo()
@@ -18,7 +18,7 @@ class PhotoToDisplayChooserTests(unittest.TestCase):
 
     def test_when_awake_the_historic_photo_decides(self):
         self.awake_decider.are_we_awake.return_value = True
-        self.historic_photo_chooser.choose_previous_photo.return_value = 'last'
+        self.historic_photo_chooser.choose_historic_photo.return_value = 'last'
         self.sequential_photo_chooser.choose_next_photo.return_value = 'next'
 
         result = self.out.choose_photo()
@@ -27,7 +27,7 @@ class PhotoToDisplayChooserTests(unittest.TestCase):
 
     def test_when_awake_and_not_looking_back_the_next_photo_is_returned(self):
         self.awake_decider.are_we_awake.return_value = True
-        self.historic_photo_chooser.choose_previous_photo.return_value = None
+        self.historic_photo_chooser.choose_historic_photo.return_value = None
         self.sequential_photo_chooser.choose_next_photo.return_value = 'next'
 
         result = self.out.choose_photo()
@@ -36,7 +36,7 @@ class PhotoToDisplayChooserTests(unittest.TestCase):
 
     def test_when_nothing_is_to_show_show_nothing(self):
         self.awake_decider.are_we_awake.return_value = True
-        self.historic_photo_chooser.choose_previous_photo.return_value = None
+        self.historic_photo_chooser.choose_historic_photo.return_value = None
         self.sequential_photo_chooser.choose_next_photo.return_value = None
 
         result = self.out.choose_photo()

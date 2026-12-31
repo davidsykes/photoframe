@@ -5,5 +5,5 @@ class DeletedPhotosList:
     def add_deleted_photo(self, photo:str):
         raise 'boo'
 
-    def has_photo_been_deleted(self) -> bool:
+    def has_photo_been_deleted(self, photo:str) -> bool:
         return False

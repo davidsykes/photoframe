@@ -37,6 +37,8 @@ from viewer.src.monitoring.memory_monitor import MemoryMonitor
 from viewer.src.monitoring.pid_rss_extractor import PIDRSSExtractor
 from viewer.src.new_app_or_new_photos_detector import NewAppOrNewPhotosDetector
 from viewer.src.data.remote_config_data_loader import RemoteConfigDataLoader
+from viewer.src.photos.deletion.deleted_photos_list import DeletedPhotosList
+from viewer.src.photos.deletion.photo_deleter import PhotoDeleter
 from viewer.src.photos.historic_photo_chooser import HistoricPhotoChooser
 from viewer.src.photos.loading_photo_sets.photo_set_date_retriever import PhotoSetDateRetriever
 from viewer.src.photos.loading_photo_sets.photo_set_loader import PhotoSetLoader
@@ -152,6 +154,8 @@ class PhotoFrameApp:
             photo_frame_database,
             whole_project_configuration.image_display_duration_seconds
         )
+        deleted_photo_list = DeletedPhotosList()
+        photo_deleter = PhotoDeleter(deleted_photo_list, photo_history)
 
         sequential_photo_chooser = self.build_random_photo_selector_module(
             system_operations,
@@ -159,7 +163,8 @@ class PhotoFrameApp:
             randomiser,
             photo_sets,
             photo_history,
-            random_monitor
+            random_monitor,
+            deleted_photo_list
         )
 
         awake_schedule = AwakeSchedule(photo_frame_database)
@@ -192,8 +197,8 @@ class PhotoFrameApp:
             historic_photo_chooser,
             awake_schedule,
             image_display_duration_seconds_value_wrapper,
-            whole_project_configuration.wifi,
-            initial_remote_config_data.photo_types
+            initial_remote_config_data.photo_types,
+            photo_deleter
         )
 
         image_from_file_loader = ImageFromFileLoader(display)
@@ -246,7 +251,8 @@ class PhotoFrameApp:
                                            randomiser:Randomiser,
                                            photo_sets:list[PhotoSet],
                                            photo_history,
-                                           random_monitor):
+                                           random_monitor,
+                                           deleted_photo_list:DeletedPhotosList):
         random_photo_set_selector = RandomPhotoSetSelector(
             randomiser,
             photo_sets,
@@ -261,6 +267,7 @@ class PhotoFrameApp:
         next_photo_to_show_generator = NextPhotoToShowGenerator(
             random_photo_selector,
             photo_history,
+            deleted_photo_list,
             50
         )
         next_photo_to_show_timer = ActionTimer(
@@ -284,8 +291,8 @@ class PhotoFrameApp:
                            historic_photo_chooser,
                            awake_schedule,
                            image_display_duration_seconds_value_wrapper,
-                           wifi,
-                           photo_types:list[str]):
+                           photo_types:list[str],
+                           photo_deleter:PhotoDeleter):
         pid_rss_extractor = PIDRSSExtractor()
         memory_monitor = MemoryMonitor(
             subprocess_wrapper,
@@ -304,7 +311,7 @@ class PhotoFrameApp:
                                        awake_schedule,
                                        image_display_duration_seconds_value_wrapper)
         menu_navigator.add_menu('time_modifier', TimeModifierMenu())
-        menu_navigator.add_menu('value_modifier', IntegerValueModifierMenu(system_operations))
+        menu_navigator.add_menu('value_modifier', IntegerValueModifierMenu())
 
         wifi_controller = WiFiController(subprocess_wrapper)
         hotspot_elucidator = HotSpotElucidator(wifi_controller)
@@ -322,7 +329,8 @@ class PhotoFrameApp:
         settings_menu = SettingsMenu(menu_navigator, debug_menu, awake_decider)
 
         first_menu = FirstMenu(menu_handler, settings_menu, debug_menu,
-                               historic_photo_chooser)
+                               historic_photo_chooser,
+                               photo_deleter)
         menu_handler.set_main_menu(first_menu)
         event_handler = EventHandler(menu_handler, system_operations)
         events_handler = EventsHandler(display, event_handler, awake_decider)
