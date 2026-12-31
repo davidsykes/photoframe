@@ -1,3 +1,4 @@
+from viewer.src.display.display_protocol import DisplayProtocol
 from viewer.src.menus.definitions.debug_menu import DebugMenu
 from viewer.src.menus.definitions.settings_menu import SettingsMenu
 from viewer.src.menus.framework.menu_action import MenuAction
@@ -30,6 +31,12 @@ class FirstMenu(PhotoFrameMenu):
                             position=(UIConstants.SCREEN_WIDTH - UIConstants.MENU_MARGIN -UIConstants.MENU_IMAGE_SIZE[0],
                                       UIConstants.SCREEN_HEIGHT - UIConstants.MENU_MARGIN - UIConstants.MENU_IMAGE_SIZE[1]),
                             size = UIConstants.MENU_IMAGE_SIZE),
+            MenuButtonImage('Delete',
+                            'viewer/src/data/delete.png',
+                            self.delete_photo,
+                            position=(50 - UIConstants.MENU_IMAGE_SIZE[0]/2,
+                                      UIConstants.SCREEN_HEIGHT - UIConstants.MENU_MARGIN - UIConstants.MENU_IMAGE_SIZE[1]),
+                            size = UIConstants.MENU_IMAGE_SIZE),
             MenuTouchArea('previous image',
                           action=self.previous_image,
                           rect_xywh=(0,10,30,90)),
@@ -47,12 +54,12 @@ class FirstMenu(PhotoFrameMenu):
         self._historic_photo_chooser = historic_photo_chooser
         self._debug_menu_enabled = False
 
-    def render(self, display):
+    def render(self, display:DisplayProtocol):
         PhotoFrameMenu.render(self, display)
         if self._debug_menu_enabled:
             self._debug_menu.render(display)
 
-    def mouse_down(self, x:int, y:int) -> MenuAction | None:
+    def mouse_down(self, x:float, y:float) -> MenuAction | None:
         if self._debug_menu_enabled:
             action = self._debug_menu.mouse_down(x, y)
             if action:
@@ -71,4 +78,7 @@ class FirstMenu(PhotoFrameMenu):
 
     def settings_menu(self):
         self._menu_handler.set_current_menu(self._settings_menu)
+        return MenuAction.NONE
+
+    def delete_photo(self):
         return MenuAction.NONE

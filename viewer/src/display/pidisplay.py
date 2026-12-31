@@ -1,5 +1,6 @@
 from common.src.system_operations import SystemOperations
 import pygame # pyright: ignore[reportMissingImports]
+from viewer.src.display.display_protocol import DisplayProtocol
 from viewer.src.display.display_wrapper import DisplayWrapper
 from viewer.src.display.pygame_image import PygameImage
 from viewer.src.menus.framework.ui_constants import UIConstants
@@ -7,7 +8,7 @@ from viewer.src.data.uievent import UIEvent, UIEventType
 from viewer.src.status.application_status import ApplicationStatus
 from viewer.src.viewer_exit_exception import ViewerExitException
 
-class PiSystemDisplay:
+class PiSystemDisplay(DisplayProtocol):
     def __init__(self, system_operations:SystemOperations, status_updater:ApplicationStatus, hide_mouse:bool):
         self.system_operations = system_operations
         self._status_updater = status_updater
@@ -95,8 +96,8 @@ class PiSystemDisplay:
     def show_image(self, image, position):
         self.screen.blit(image, position)
 
-    def flip(self):
-        pygame.display.flip()
+    def flip(self) -> None:
+        pygame.display.flip() # type: ignore
 
     def tick(self, v):
         self._clock.tick(v)

@@ -1,9 +1,10 @@
 import os
 import time
+from viewer.src.display.display_protocol import DisplayProtocol
 from viewer.src.display.pygame_image import PygameImage
 from viewer.src.viewer_exit_exception import ViewerExitException
 
-class PCSystemDisplay:
+class PCSystemDisplay(DisplayProtocol):
     def __init__(self, event_emulator):
         self._event_emulator = event_emulator
         self.COLOUR_WHITE = 'White colour'
