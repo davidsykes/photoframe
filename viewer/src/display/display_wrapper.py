@@ -1,7 +1,10 @@
+from viewer.src.display.display_scaler import DisplayScaler
+
+
 class DisplayWrapper:
     def __init__(self,
                  display,
-                 display_scaler):
+                 display_scaler:DisplayScaler):
         self._display = display
         self._display_scaler = display_scaler
 

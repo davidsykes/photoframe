@@ -1,5 +1,10 @@
+from viewer.src.awake_periods.awake_schedule_checker import AwakeScheduleChecker
+
+
 class AwakeDecider:
-    def __init__(self, awake_schedule, display_on_off_controller):
+    def __init__(self,
+                 awake_schedule:AwakeScheduleChecker,
+                 display_on_off_controller):
         self._awake_schedule = awake_schedule
         self._display_on_off_controller = display_on_off_controller
         self._awake = True

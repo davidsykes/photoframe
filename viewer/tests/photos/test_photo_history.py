@@ -1,3 +1,4 @@
+from pathlib import Path
 import unittest
 
 from viewer.src.photos.photo_history import PhotoHistory
@@ -50,6 +51,28 @@ class PhotoHistoryTests(unittest.TestCase):
 
     def test_an_empty_history_returns_none(self):
         self.assertIsNone(self.out[0])
+        
+    def test_photos_can_be_deleted(self):
+        self.out.new_photo('Photo 1')
+        self.out.new_photo('Photo 2')
+        self.out.new_photo('Photo 3')
+
+        self.out.delete_photo('Photo 2')
+
+        self.assertEqual('Photo 3', self.out[0])
+        self.assertEqual('Photo 1', self.out[1])
+        self.assertIsNone(self.out[2])
+        
+    def test_photos_can_be_deleted_by_file_name(self):
+        self.out.new_photo(str(Path('path') / 'Photo 1'))
+        self.out.new_photo(str(Path('path') / 'Photo 2'))
+        self.out.new_photo(str(Path('path') / 'Photo 3'))
+
+        self.out.delete_photo('Photo 2')
+
+        self.assertEqual(str(Path('path') / 'Photo 3'), self.out[0])
+        self.assertEqual(str(Path('path') / 'Photo 1'), self.out[1])
+        self.assertIsNone(self.out[2])
 
     def setUp(self):
         self.out = PhotoHistory(5)

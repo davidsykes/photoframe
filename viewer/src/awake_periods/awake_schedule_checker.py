@@ -1,7 +1,10 @@
+from viewer.src.awake_periods.awake_schedule import AwakeSchedule
+
+
 class AwakeScheduleChecker:
     def __init__(self,
                  system_operations,
-                 awake_schedule,
+                 awake_schedule:AwakeSchedule,
                  always_awake):
         self._system_operations = system_operations
         self._awake_schedule = awake_schedule

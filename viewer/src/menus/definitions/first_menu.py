@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from viewer.src.display.display_protocol import DisplayProtocol
 from viewer.src.menus.definitions.debug_menu import DebugMenu
 from viewer.src.menus.definitions.settings_menu import SettingsMenu
@@ -86,5 +88,5 @@ class FirstMenu(PhotoFrameMenu):
     def delete_photo(self):
         current_photo = self._historic_photo_chooser.choose_historic_photo()
         if current_photo is not None:
-            self._photo_deleter.delete_photo(current_photo)
+            self._photo_deleter.delete_photo(Path(current_photo).name)
         return MenuAction.NONE

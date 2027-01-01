@@ -1,4 +1,5 @@
 from collections import deque
+from pathlib import Path
 
 
 class PhotoHistory:
@@ -21,4 +22,7 @@ class PhotoHistory:
         return False
 
     def delete_photo(self, photo:str):
-        raise 'booo'
+        self._history = deque(
+            path for path in self._history
+            if Path(path).name != photo
+        )

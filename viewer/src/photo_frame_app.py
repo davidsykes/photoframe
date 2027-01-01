@@ -154,7 +154,7 @@ class PhotoFrameApp:
             photo_frame_database,
             whole_project_configuration.image_display_duration_seconds
         )
-        deleted_photo_list = DeletedPhotosList()
+        deleted_photo_list = DeletedPhotosList(photo_frame_database)
         photo_deleter = PhotoDeleter(deleted_photo_list, photo_history)
 
         sequential_photo_chooser = self.build_random_photo_selector_module(
