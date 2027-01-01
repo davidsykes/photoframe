@@ -60,7 +60,7 @@ class PhotoFrameDatabase(DatabaseAccess):
 
         return row[0]
 
-    def add_deleted_photo(self, photo:str):
+    def add_deleted_photo(self, photo:str) -> None:
         print(f'PhotoFrameDatabase: add_deleted_photo({photo})')
         with closing(self._connect()) as connection:
             connection.execute(
@@ -73,3 +73,14 @@ class PhotoFrameDatabase(DatabaseAccess):
                 (photo,),
             )
             connection.commit()
+
+    def get_deleted_photos_list(self) -> list[str]:
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                '''
+                SELECT photo
+                FROM deleted_photos
+                '''
+            ).fetchall()
+
+        return [row[0] for row in rows]
