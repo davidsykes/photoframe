@@ -37,7 +37,7 @@ class FirstMenu(PhotoFrameMenu):
                             size = UIConstants.MENU_IMAGE_SIZE),
             MenuButtonImage('Delete',
                             'viewer/src/data/delete.png',
-                            self.delete_photo,
+                            self.delete_photo_action,
                             position=(50 - UIConstants.MENU_IMAGE_SIZE[0]/2,
                                       UIConstants.SCREEN_HEIGHT - UIConstants.MENU_MARGIN - UIConstants.MENU_IMAGE_SIZE[1]),
                             size = UIConstants.MENU_IMAGE_SIZE),
@@ -85,7 +85,7 @@ class FirstMenu(PhotoFrameMenu):
         self._menu_handler.set_current_menu(self._settings_menu)
         return MenuAction.NONE
 
-    def delete_photo(self):
+    def delete_photo_action(self):
         current_photo = self._historic_photo_chooser.choose_historic_photo()
         if current_photo is not None:
             self._photo_deleter.delete_photo(Path(current_photo).name)

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from viewer.src.database.database_access import DatabaseAccess
 
 
@@ -13,4 +15,5 @@ class DeletedPhotosList:
         self._deleted_list.add(photo)
 
     def has_photo_been_deleted(self, photo:str) -> bool:
-        return photo in self._deleted_list
+        name = Path(photo).name
+        return name in self._deleted_list

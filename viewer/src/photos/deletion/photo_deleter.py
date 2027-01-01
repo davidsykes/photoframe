@@ -9,6 +9,6 @@ class PhotoDeleter:
         self._deleted_photos_list = deleted_photos_list
         self._photo_history = photo_history
 
-    def delete_photo(self, photo:str):
-        self._deleted_photos_list.add_deleted_photo(photo)
-        self._photo_history.delete_photo(photo)
+    def delete_photo(self, photo_name:str):
+        self._deleted_photos_list.add_deleted_photo(photo_name)
+        self._photo_history.delete_photo(photo_name)
