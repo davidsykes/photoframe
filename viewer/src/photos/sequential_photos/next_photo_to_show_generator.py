@@ -17,11 +17,9 @@ class NextPhotoToShowGenerator:
     def generate_next_photo(self) -> str:
         photo = self._random_photo_selector.select_photo()
         for _ in range(self._maximum_selection_attempts-1):
-            print(f'Try photo={photo}')
             if self.photo_is_ok_to_show(photo):
                 break
             photo = self._random_photo_selector.select_photo()
-        print(f'NextPhotoToShowGenerator: generate_next_photo: photo={photo}')
         return photo
 
     def photo_is_ok_to_show(self, photo:str):
